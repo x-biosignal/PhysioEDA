@@ -38,7 +38,8 @@ edaDecompose(
 
 - cutoff:
 
-  Cutoff frequency in Hz for the highpass method (default: 0.05).
+  Positive cutoff frequency in Hz, at most half the sampling rate, for
+  the highpass method (default: 0.05).
 
 - window_sec:
 
@@ -92,7 +93,7 @@ edaDecompose(
 ## Value
 
 A modified
-[`PhysioExperiment`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/PhysioExperiment.html)
+[`PhysioExperiment`](https://rdrr.io/pkg/PhysioExperiment/man/PhysioExperiment.html)
 with new assays:
 
 - tonic:
@@ -118,7 +119,9 @@ Six methods are available:
 
 - highpass:
 
-  FFT-based highpass/lowpass separation at a cutoff frequency.
+  FFT separation of finite signals. At absolute frequency \\f\\, the
+  phasic gain is \\(f / \mathrm{cutoff})^2\\ up to the cutoff and one
+  above it. Handle missing intervals before decomposition.
 
 - median:
 

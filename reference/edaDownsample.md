@@ -28,7 +28,7 @@ edaDownsample(x, target_sr, assay_name = NULL)
 ## Value
 
 A new
-[`PhysioExperiment`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/PhysioExperiment.html)
+[`PhysioExperiment`](https://rdrr.io/pkg/PhysioExperiment/man/PhysioExperiment.html)
 with the downsampled signal in the `"raw"` assay and the sampling rate
 set to the actual achieved rate. Events are preserved. Downsampling
 parameters are stored in `metadata(x)$eda_downsample` (a list with

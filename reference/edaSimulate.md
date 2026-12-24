@@ -56,7 +56,7 @@ edaSimulate(
 ## Value
 
 A
-[`PhysioExperiment`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/PhysioExperiment.html)
+[`PhysioExperiment`](https://rdrr.io/pkg/PhysioExperiment/man/PhysioExperiment.html)
 object with a single `"raw"` assay containing the simulated EDA signal
 (time x channels matrix). Channel metadata has `type = "EDA"` and
 `unit = "uS"`. The sampling rate is set to `sr`. The ground-truth

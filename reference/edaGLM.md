@@ -39,8 +39,8 @@ edaGLM(
 
 - conditions:
 
-  Optional character vector selecting/ordering the conditions (default:
-  the unique conditions in `events`).
+  Optional vector of unique, non-missing condition labels in the
+  requested order (default: the unique conditions in `events`).
 
 - channel:
 

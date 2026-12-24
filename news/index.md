@@ -1,5 +1,21 @@
 # Changelog
 
+## PhysioEDA 0.2.5
+
+- Decomposition follows the selected assay clock. All generated channels
+  retain its sampling rate and are identified in the processing history.
+
+- [`edaGLM()`](https://x-biosignal.github.io/PhysioEDA/reference/edaGLM.md)
+  keeps condition labels separate from internal regression names.
+  Spaces, punctuation and names shared with nuisance or derivative
+  regressors can no longer hide or substitute coefficient estimates.
+
+- [`edaDecompose()`](https://x-biosignal.github.io/PhysioEDA/reference/edaDecompose.md)
+  validates sampling rate, highpass cutoff and median window. The
+  highpass method reports missing samples before the FFT can contaminate
+  an entire channel, and reuses the same frequency response across
+  channels.
+
 ## PhysioEDA 0.2.4
 
 ### Documentation
@@ -11,6 +27,16 @@
   backend is fenced with the reason stated.
 - The README’s quick start runs as written: it attaches the package,
   builds its own inputs, and uses only hard dependencies.
+
+### Earlier changes
+
+- Correct the cvxEDA tonic basis to use the self-convolved triangular
+  kernel (cubic spline) used by NeuroKit2 0.2.13. The previous
+  triangular basis could change component estimates despite matched
+  model parameters. Documentation now describes the small numerical
+  ridge used by the QP solver. Reduce that ridge to avoid distorting
+  weakly identified component estimates; numerical agreement is checked
+  against independent reference outputs.
 
 ## PhysioEDA 0.2.3
 

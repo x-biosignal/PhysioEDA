@@ -3,7 +3,7 @@
 Generates a synthetic electrodermal activity (EDA) PhysioExperiment
 object with known SCR events time-locked to stimulus markers. The object
 includes regularly spaced stimulus events stored via
-[`PhysioEvents`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/PhysioEvents.html),
+[`PhysioEvents`](https://rdrr.io/pkg/PhysioExperiment/man/PhysioEvents.html),
 making it suitable for testing event-related SCR analysis workflows.
 
 ## Usage
@@ -45,10 +45,10 @@ make_eda_with_scr(
 ## Value
 
 A
-[`PhysioExperiment`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/PhysioExperiment.html)
+[`PhysioExperiment`](https://rdrr.io/pkg/PhysioExperiment/man/PhysioExperiment.html)
 object with a single `"raw"` assay containing simulated EDA data and
 stimulus events accessible via
-[`getEvents`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/getEvents.html).
+[`getEvents`](https://rdrr.io/pkg/PhysioExperiment/man/getEvents.html).
 Each event has `type = "stimulus"` and `duration = 0.5` seconds.
 
 ## References

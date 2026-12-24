@@ -46,20 +46,18 @@ pe <- edaSimulate(n_time = 6000, sr = 10, scr_count = 5, seed = 42)
 pe <- edaFilter(pe, type = "lowpass", cutoff = 1.0)
 
 # Decompose into tonic (SCL) and phasic (SCR) components
-pe <- edaDecompose(pe, method = "highpass", cutoff = 0.05)
+pe <- edaDecompose(pe, method = "highpass", cutoff = 0.05, assay_name = "filtered")
 
-# Detect SCR peaks in the phasic signal
-peaks <- edaPeaks(pe, amplitude_min = 0.01)
+# Use a 0.10 uS cutoff for this simulated signal (noise SD 0.01 uS).
+# Choose a threshold appropriate to the noise in your own recording.
+peaks <- edaPeaks(pe, amplitude_min = 0.10, assay_name = "phasic")
 head(peaks)
-#>   channel onset_sample onset_sec peak_sample peak_sec amplitude rise_time recovery_time
-#> 1    EDA1          587      58.6         602     60.1     0.482      1.50          3.20
-#> ...
+# Five responses. The first peak is at sample 701 (70.0 s).
 
-# Extract comprehensive features per channel
 features <- edaFeatures(pe, peaks)
-features
-#>   channel scr_count scr_rate_per_min mean_amplitude mean_scl scl_sd auc_phasic ns_scr_freq
-#> 1    EDA1         5             0.50          0.453     5.02   0.21       4.32        0.50
+features[, c("channel", "scr_count", "scr_rate_per_min", "mean_amplitude")]
+#>   channel scr_count scr_rate_per_min mean_amplitude
+#> 1    EDA1         5        0.5000833      0.4796939
 
 # Visualize decomposition
 plotDecompose(pe)
