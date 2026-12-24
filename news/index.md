@@ -1,5 +1,12 @@
 # Changelog
 
+## PhysioEDA 0.2.6
+
+### Documentation
+
+- Point the grand-average plot documentation to the event accessor in
+  PhysioExperiment.
+
 ## PhysioEDA 0.2.5
 
 - Decomposition follows the selected assay clock. All generated channels
